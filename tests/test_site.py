@@ -448,7 +448,7 @@ def main() -> int:
             check()
         except Exception as error:  # Print every failure, then return a failing status.
             failures += 1
-            print(f"FAIL  {number:02d}. {description} вЂ” {error}")
+            print(f"FAIL  {number:02d}. {description} - {error}")
         else:
             print(f"PASS  {number:02d}. {description}")
 
