@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>TSIS #01 - Multilingual Personal Website | Project Report</title>
+  <style>
+    :root {
+      --ink: #17352e;
+      --ink-soft: #40564f;
+      --muted: #53665f;
+      --line: #d5ddd8;
+      --paper: #ffffff;
+      --wash: #f2f5f2;
+      --accent: #17624f;
+      --accent-soft: #e9f1eb;
+      --gold: #76521f;
+    }
+    * { box-sizing: border-box; }
+    html { background: #e9eeea; color: var(--ink); font: 16px/1.58 "Segoe UI", Arial, sans-serif; }
+    body { margin: 0; }
+    a { color: #125a4b; text-decoration-thickness: .08em; text-underline-offset: .16em; overflow-wrap: anywhere; }
+    a:visited { color: #315b50; }
+    a:focus-visible { outline: 3px solid #b17b25; outline-offset: 3px; }
+    .page { width: min(100% - 32px, 920px); margin: 28px auto; padding: 62px 74px 74px; background: var(--paper); box-shadow: 0 8px 32px #17352e18; }
+    .cover { min-height: 930px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+    .eyebrow, .kicker { color: var(--accent); font-size: .76rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .cover-top { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; }
+    .cover-mark { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; background: var(--accent); color: white; font: 700 1.6rem Georgia, serif; }
+    .cover-title { max-width: 680px; margin: 100px 0 25px; font: 500 clamp(3rem, 7vw, 5.1rem)/1.02 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
+    .cover-subtitle { max-width: 600px; color: var(--ink-soft); font-size: 1.25rem; }
+    .cover-rule { width: 100%; height: 1px; margin: 36px 0; background: var(--line); }
+    .cover-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; max-width: 650px; }
+    .meta-item { border-top: 1px solid var(--line); padding-top: 9px; }
+    .meta-label { display: block; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .meta-value { color: var(--ink); font-weight: 650; }
+    .cover-bottom { color: var(--muted); font-size: .9rem; }
+    .major-section { padding-top: 12px; }
+    .section-number { color: var(--gold); font-size: .8rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 8px 0 24px; color: var(--ink); font: 500 2.25rem/1.12 Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+    h3 { margin: 25px 0 9px; color: var(--ink); font-size: 1.12rem; line-height: 1.3; }
+    p { margin: 0 0 14px; color: var(--ink-soft); }
+    ul, ol { margin: 8px 0 18px; padding-left: 1.3rem; color: var(--ink-soft); }
+    li { margin: 4px 0; }
+    .lead { color: var(--ink); font-size: 1.13rem; }
+    .callout { margin: 18px 0; padding: 16px 18px; border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--accent-soft); color: var(--ink); }
+    .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+    .card { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .card strong { display: block; margin-bottom: 5px; color: var(--ink); }
+    .card p { margin: 0; font-size: .94rem; }
+    .table-wrap { width: 100%; margin: 16px 0 22px; }
+    table { width: 100%; border-collapse: collapse; font-size: .91rem; }
+    th, td { padding: 9px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--wash); color: var(--ink); font-size: .82rem; }
+    td { color: var(--ink-soft); }
+    figure { margin: 20px 0; padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+    figure img { display: block; width: 100%; height: auto; max-height: 245mm; object-fit: contain; }
+    figcaption { margin-top: 8px; color: var(--muted); font-size: .84rem; }
+    .architecture { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+    .architecture div { min-height: 90px; padding: 13px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--wash); text-align: center; }
+    .architecture b { display: block; margin-bottom: 4px; color: var(--accent); }
+    .architecture span { color: var(--muted); font-size: .82rem; }
+    .link-list { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 25px; }
+    .small { font-size: .88rem; }
+    .status { display: inline-block; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: .78rem; font-weight: 750; }
+    .report-footer { display: none; }
+    @media (max-width: 700px) {
+      .page { width: 100%; margin: 0; padding: 36px 24px 54px; box-shadow: none; }
+      .cover { min-height: 850px; }
+      .cover-title { margin-top: 65px; }
+      .card-grid, .link-list { grid-template-columns: 1fr; }
+      .architecture { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .table-wrap { overflow-x: auto; }
+      table { min-width: 560px; }
+    }
+    @page { size: A4; margin: 18mm 17mm 20mm; }
+    @media print {
+      html { background: white; font-size: 10.2pt; line-height: 1.48; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      body { background: white; }
+      .page { width: auto; max-width: none; margin: 0; padding: 0 0 10mm; box-shadow: none; }
+      .cover { min-height: 257mm; height: 257mm; page-break-after: always; break-after: page; overflow: visible; }
+      .cover-title { margin-top: 25mm; font-size: 36pt; }
+      .cover-subtitle { font-size: 14pt; }
+      .major-section { page-break-before: always; break-before: page; }
+      .major-section:first-of-type { page-break-before: auto; break-before: auto; }
+      figure, table, tr, .card, .callout, .architecture div { page-break-inside: avoid; break-inside: avoid; }
+      h2, h3 { page-break-after: avoid; break-after: avoid; }
+      p, li { orphans: 3; widows: 3; }
+      figure img { max-height: 225mm; }
+      a { color: #174f43; text-decoration: underline; }
+      .report-footer { display: block; position: fixed; bottom: -12mm; left: 0; right: 0; padding-top: 3mm; border-top: .5pt solid #9baaa2; color: #42554e; font-size: 8pt; text-align: right; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <article class="page cover" id="cover">
+    <div>
+      <div class="cover-top">
+        <div>
+          <p class="eyebrow">KBTU | Information Systems</p>
+          <p class="small">Project report - TSIS #01</p>
+        </div>
+        <div class="cover-mark" aria-hidden="true">N</div>
+      </div>
+      <h1 class="cover-title">TSIS #01<br>Multilingual Personal Website</h1>
+      <p class="cover-subtitle">A static personal portfolio in Kazakh, Russian and English</p>
+      <div class="cover-rule"></div>
+      <div class="cover-meta">
+        <div class="meta-item"><span class="meta-label">Student</span><span class="meta-value">Kenzhegaliyev Nursultan</span></div>
+        <div class="meta-item"><span class="meta-label">Student ID</span><span class="meta-value">24B031840</span></div>
+        <div class="meta-item"><span class="meta-label">Group</span><span class="meta-value">Thu, 14 - 17</span></div>
+        <div class="meta-item"><span class="meta-label">Program</span><span class="meta-value">KBTU, Information Systems</span></div>
+        <div class="meta-item"><span class="meta-label">Date</span><span class="meta-value">2026-12-06</span></div>
+        <div class="meta-item"><span class="meta-label">Public website</span><span class="meta-value"><a href="https://nursultan.xo.je">nursultan.xo.je</a></span></div>
+      </div>
+    </div>
+    <div class="cover-bottom">Project work documented with repository requirements, design, implementation, testing and review evidence.</div>
+  </article>
+
+  <article class="page major-section" id="overview">
+    <p class="section-number">01 | Project overview</p>
+    <h2>Project overview and objectives</h2>
+    <p class="lead">I planned and built an original, static single-page portfolio to introduce my education, interests, activities, projects and goals to classmates, teachers and other visitors.</p>
+    <p>The site supports three complete interface/content locales: Kazakh (kk), Russian (ru) and English (en). Visitors can move among eight sections and use a language selector from the page. The implementation uses semantic HTML, CSS and vanilla JavaScript. It does not require authentication, a build process or server-side application logic.</p>
+    <div class="card-grid">
+      <div class="card"><strong>Purpose</strong><p>Present verified personal and academic information in a clear, professional format.</p></div>
+      <div class="card"><strong>Audience</strong><p>Visitors who want to learn about my studies, interests, selected work and plans.</p></div>
+      <div class="card"><strong>Access</strong><p>Support desktop and mobile screens, including a 375 px viewport, keyboard use and language switching.</p></div>
+      <div class="card"><strong>Privacy</strong><p>Publish only approved profile and professional contact information; store no visitor profile data.</p></div>
+    </div>
+    <p>Project objectives and scope are defined in the <a href="../docs/01_requirements.md">requirements baseline</a> and <a href="../docs/03_design.md">design record</a>.</p>
+  </article>
+
+  <article class="page major-section" id="requirements">
+    <p class="section-number">02 | Requirements and plan</p>
+    <h2>Requirements and Agile iterations</h2>
+    <p>The requirements were written before implementation. They cover ten functional requirements, eight non-functional requirements and user stories with Given/When/Then acceptance criteria. Stable IDs connect the narrative requirements to the CSV traceability file.</p>
+    <div class="table-wrap"><table><thead><tr><th>Iteration</th><th>Planned work</th><th>Repository evidence</th></tr></thead><tbody>
+      <tr><td>1 - Baseline</td><td>Profile content, semantic structure, three-language data and responsive layout.</td><td>Requirements and implementation files.</td></tr>
+      <tr><td>2 - Quality and release preparation</td><td>Accessibility, testing, corrections, deployment and evidence.</td><td>Testing, review, deployment and evidence records.</td></tr>
+    </tbody></table></div>
+    <p>The public interface exposes exactly the language markers <code>lang-kk</code>, <code>lang-ru</code> and <code>lang-en</code>. Required content sections are intro, education, subjects, activities, projects, plans, contact and privacy. The complete requirements traceability is in <a href="../docs/requirements.csv">requirements.csv</a>.</p>
+    <div class="callout">Planning and evidence distinguish implemented work from pending actions. Public deployment is complete; final report/presentation closeout and the planned <code>v1.0</code> tag remain pending.</div>
+  </article>
+
+  <article class="page major-section" id="privacy">
+    <p class="section-number">03 | Content and ethics</p>
+    <h2>Content, privacy and ethical decisions</h2>
+    <p>Content was taken from the student-provided profile inventory. The report and site retain supplied achievement wording and avoid adding unverified awards or claims. The project links to the student-identified Wine Classification project repository.</p>
+    <ul>
+      <li>Public: education, interests, achievements, subjects, activities, project, skills, plans and expressly approved professional links.</li>
+      <li>Private or omitted: birth date, identification details, home address, phone number, grades, private documents, credentials and account information.</li>
+      <li>Initial asset policy: no photographs, certificates, third-party photos, external icons or external fonts; use system fonts and CSS/text treatments.</li>
+    </ul>
+    <p>The static site has no analytics, advertising, tracking, contact form or authentication. It does not intentionally collect or store visitor personal data. The only optional browser value is the selected language preference. The host may process routine technical requests; the privacy documents avoid asserting unverified host behavior.</p>
+    <p>Ethical controls address oversharing, copyright, unsupported claims, translation errors, generated-text bias, account security and unwanted contact. Kazakh, Russian and English translations are present; independent linguistic review remains pending.</p>
+    <p>See the <a href="../docs/02_content_privacy.md">content and privacy inventory</a> and <a href="../LICENSES.md">asset/license record</a>.</p>
+  </article>
+
+  <article class="page major-section" id="design">
+    <p class="section-number">04 | Design</p>
+    <h2>Design and architecture</h2>
+    <p>The site uses one page with in-page navigation. The design is restrained, with a system font stack, CSS shapes and grouped content. Responsive rules adapt the layout to small screens. The architecture separates structure, presentation, locale data and interaction logic.</p>
+    <div class="architecture" role="group" aria-label="Website architecture">
+      <div><b>index.html</b><span>Semantic sections and controls</span></div>
+      <div><b>styles.css</b><span>Responsive visual design</span></div>
+      <div><b>content.js</b><span>kk, ru and en locale data</span></div>
+      <div><b>app.js</b><span>Language, menu and page state</span></div>
+    </div>
+    <p>On selection, the app validates the locale, updates translated text and lists, changes the document <code>lang</code>, and reflects the active language accessibly. It may remember only the selected locale in localStorage. If storage is unavailable, English remains a usable default and language switching works for the current view.</p>
+    <p>Accessibility includes semantic landmarks, heading hierarchy, skip link, visible focus, active/expanded states, reduced-motion support and keyboard operation. The navigation destination receives focus after a section link is selected; Escape closes the mobile menu and returns focus to its button.</p>
+    <p>Editable diagrams: <a href="../docs/diagrams/sitemap.mmd">sitemap</a>, <a href="../docs/diagrams/language-switch-sequence.mmd">language sequence</a>, <a href="../docs/diagrams/component-diagram.puml">component diagram</a>, <a href="../docs/diagrams/wireframe-desktop.puml">desktop wireframe</a> and <a href="../docs/diagrams/wireframe-mobile.puml">mobile wireframe</a>.</p>
+  </article>
+
+  <article class="page major-section" id="implementation">
+    <p class="section-number">05 | Implementation</p>
+    <h2>Implementation and multilingual functionality</h2>
+    <p>The deliverable is a static site with no framework or package build step. Locale entries share matching keys. Content renders with safe text operations. Language choice is validated against kk, ru and en; the page title, description, visible copy and document language update together. The original English fallback is also checked against the locale data.</p>
+    <p>Implementation follow-ups improved three small-text contrast pairs; synchronized static English text, ARIA labels, list items, title and description with <code>content.en</code>; and changed the Kazakh robotics-recognition wording to neutral acknowledgement of participation. English and Russian meanings were kept unchanged.</p>
+    <p>The project history records staged work through separate commits for requirements, design, first implementation, preserved first output, tests, review fixes and deployment evidence. The first usable source snapshot remains at <code>docs/evidence/first-output/</code>.</p>
+    <div class="callout">Source map: <a href="../src/index.html">HTML</a> | <a href="../src/css/styles.css">CSS</a> | <a href="../src/js/content.js">locale data</a> | <a href="../src/js/app.js">JavaScript</a>.</div>
+  </article>
+
+  <article class="page major-section" id="testing">
+    <p class="section-number">06 | Verification</p>
+    <h2>Testing</h2>
+    <p>The latest automated source-level run passed <strong>49/49 checks</strong>. The suite uses Python's standard library and checks metadata, required markers, locale completeness, static fallbacks, contrast, safe DOM patterns, privacy/security checks, responsive declarations and regression source conditions. It is not a real-browser automation suite.</p>
+    <h3>Local manual testing</h3>
+    <p>Recorded local manual checks passed in Chrome and Edge. They covered English, Kazakh and Russian, keyboard navigation, links, language persistence and storage fallback, the 375 px mobile layout and no horizontal scrolling.</p>
+    <h3>Independent testing</h3>
+    <p>Independent tester M.A. (friend) passed the stated limited review of navigation, language switching, finding content and general usability. Feedback recorded: "Excellent, well-designed website." No defects were reported within that scope. M.A. was not asked to verify translation accuracy, security or deployment.</p>
+    <h3>Hosted-site testing</h3>
+    <p>The hosted manual record reports PASS for HTTPS, all three languages, 375 px layout, no horizontal scrolling, menu/navigation, keyboard navigation, external links and language persistence after refresh.</p>
+    <div class="table-wrap"><table><thead><tr><th>Test record</th><th>Result</th><th>Evidence</th></tr></thead><tbody>
+      <tr><td>Automated source suite</td><td><span class="status">49 / 49 PASS</span></td><td><a href="../docs/evidence/automated-test-results.txt">Full output</a></td></tr>
+      <tr><td>Local and independent testing</td><td><span class="status">Recorded PASS</span></td><td><a href="../docs/04_testing.md">Testing record</a></td></tr>
+      <tr><td>Hosted manual checks</td><td><span class="status">Recorded PASS</span></td><td><a href="../docs/06_deployment.md">Deployment record</a></td></tr>
+    </tbody></table></div>
+  </article>
+
+  <article class="page major-section" id="review">
+    <p class="section-number">07 | Agentic review</p>
+    <h2>Review decisions and implemented fixes</h2>
+    <p>A read-only agentic review produced 15 findings, distinguishing confirmed defects, risks, improvements and rejected concerns. Selected fixes were made in iterative commits and covered by source-level regression checks.</p>
+    <div class="card-grid">
+      <div class="card"><strong>Accepted and implemented</strong><p>Contrast corrections, complete English fallback synchronization, inventory/design status updates, clearer test setup failures, tracked-text secret scanning and neutral Kazakh recognition wording.</p></div>
+      <div class="card"><strong>Corrected</strong><p>Mobile section navigation focuses its destination; Escape closes the menu and returns focus to the menu button.</p></div>
+      <div class="card"><strong>Rejected</strong><p>Removing localStorage was rejected because only the validated language code is stored and storage failure has a safe fallback.</p></div>
+      <div class="card"><strong>Deferred or already covered</strong><p>Visible-copy private-value scanning, browser interaction automation and host-policy confirmation remain deferred. The difference between static responsive checks and recorded manual checks is documented.</p></div>
+    </div>
+    <p>The complete decision log is <a href="../docs/05_ai_review.md">docs/05_ai_review.md</a>; the preserved source review is <a href="../docs/evidence/agent-review-raw.md">agent-review-raw.md</a>.</p>
+  </article>
+
+  <article class="page major-section" id="deployment">
+    <p class="section-number">08 | Deployment</p>
+    <h2>Deployment</h2>
+    <p>The public site is deployed over HTTPS on InfinityFree free hosting, with no authentication. Deployment date recorded: 2026-12-06.</p>
+    <p class="lead"><a href="https://nursultan.xo.je">https://nursultan.xo.je</a></p>
+    <p>InfinityFree may have free-tier availability or resource limitations; no specific outage or hosting constraint was reported or verified. The release tag has not yet been created. Launch closeout remains pending until final reports, presentation and the planned <code>v1.0</code> tag are complete.</p>
+    <figure>
+      <img src="../docs/evidence/hosted-desktop.png" alt="Screenshot of the hosted personal website in a desktop browser">
+      <figcaption>Hosted desktop screenshot, repository evidence.</figcaption>
+    </figure>
+    <figure>
+      <img src="../docs/evidence/hosted-mobile-375.png" alt="Screenshot of the hosted personal website in a 375 pixel mobile viewport">
+      <figcaption>Hosted 375 px mobile screenshot, repository evidence.</figcaption>
+    </figure>
+  </article>
+
+  <article class="page major-section" id="reflection">
+    <p class="section-number">09 | Reflection and next steps</p>
+    <h2>Reflection, limitations and next improvements</h2>
+    <p>Planning the requirements and privacy boundaries first helped keep the site factual and appropriately scoped. The static architecture and locale data supported a compact multilingual portfolio. Iterative commits made it easier to identify why changes were made and preserve the first usable output.</p>
+    <h3>Limitations</h3>
+    <ul>
+      <li>No automated real-browser suite; Python checks inspect source and do not execute interactive browser behavior.</li>
+      <li>Independent linguistic review of Kazakh and Russian translations remains pending.</li>
+      <li>InfinityFree free-tier availability/resource limits may apply; no performance measurements or specific hosting incident are claimed.</li>
+      <li>Final reports, presentation and the planned release tag remain incomplete.</li>
+    </ul>
+    <h3>Next improvement</h3>
+    <p>Add browser automation for language switching, keyboard focus, storage fallback and rendered 375 px layout, and arrange professional language review before final release.</p>
+    <p>See the full <a href="../docs/07_reflection.md">project reflection</a> and <a href="../docs/08_checkpoints.md">checkpoint record</a>.</p>
+  </article>
+
+  <article class="page major-section" id="evidence">
+    <p class="section-number">10 | Repository record</p>
+    <h2>Repository and evidence links</h2>
+    <p>Public repository: <a href="https://github.com/nursultanO6/tsis01-24B031840">github.com/nursultanO6/tsis01-24B031840</a></p>
+    <p>Project repository: <a href="https://github.com/nursultanO6/wine-ml-fastapi-docker">Wine Classification - Machine Learning and MLOps</a></p>
+    <div class="link-list">
+      <a href="../docs/01_requirements.md">Requirements and Agile plan</a>
+      <a href="../docs/requirements.csv">Requirements traceability CSV</a>
+      <a href="../docs/02_content_privacy.md">Content and privacy review</a>
+      <a href="../docs/03_design.md">Design and architecture</a>
+      <a href="../docs/04_testing.md">Testing record</a>
+      <a href="../docs/05_ai_review.md">Agentic review decisions</a>
+      <a href="../docs/06_deployment.md">Deployment record</a>
+      <a href="../docs/07_reflection.md">Reflection</a>
+      <a href="../docs/08_checkpoints.md">Supervision checkpoints</a>
+      <a href="../docs/evidence/automated-test-results.txt">Automated test output</a>
+      <a href="../docs/evidence/initial-prompt.md">Initial implementation prompt</a>
+      <a href="../docs/evidence/agent-review-raw.md">Raw agentic review</a>
+    </div>
+    <p class="small">All report statements are limited to repository records and the supplied local/hosted test results. No instructor approval, performance result or unimplemented feature is claimed.</p>
+  </article>
+</main>
+<footer class="report-footer">Kenzhegaliyev Nursultan | Student ID 24B031840</footer>
+</body>
+</html>
