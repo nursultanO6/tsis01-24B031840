@@ -13,5 +13,9 @@
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "No automated real-browser test suite.",
+    "Independent Kazakh and Russian linguistic review remains pending.",
+    "InfinityFree free hosting may have availability or resource limitations."
+  ]
 }
