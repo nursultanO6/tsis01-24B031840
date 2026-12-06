@@ -19,10 +19,10 @@ Create an original personal website in Kazakh, Russian and English. The site use
 From the repository root, run:
 
 ```sh
-python3 -m http.server 8000 --directory src
+python3 -m http.server 8080 --bind 127.0.0.1 --directory src
 ```
 
-Then open `http://localhost:8000` in a browser. This is a temporary local development server.
+Then open `http://127.0.0.1:8080` in a browser. This is a temporary local development server.
 
 ## Repository map
 

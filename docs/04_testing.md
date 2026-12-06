@@ -45,11 +45,34 @@ During test authoring, an early version of the storage check falsely reported a 
 
 The script scans for common token, password, private-key and credential patterns; rejects insecure HTTP URLs; checks that new-tab links include `noopener noreferrer`; verifies no unsafe `innerHTML`, `eval` or `document.write` use; and checks for forms, authentication controls, analytics, tracking and prohibited private input fields. These checks are pattern-based and do not constitute a full security audit.
 
+## Manual browser testing
+
+Manual checks were performed locally before deployment on 2026-12-06 at `http://127.0.0.1:8080`.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Google Chrome desktop | PASS | `docs/evidence/manual-desktop-en.png` |
+| Kazakh language | PASS | `docs/evidence/manual-language-kk.png` |
+| Russian language | PASS | `docs/evidence/manual-language-ru.png` |
+| English language | PASS | `docs/evidence/manual-desktop-en.png` |
+| 375 px mobile viewport | PASS | `docs/evidence/manual-mobile-375.png` |
+| No horizontal scrolling | PASS | `docs/evidence/manual-mobile-375.png` |
+| Keyboard navigation | PASS | `docs/evidence/manual-keyboard-focus.png` |
+| All links | PASS | `docs/evidence/manual-test-notes.md` |
+| Selected language remembered after refresh | PASS | `docs/evidence/manual-test-notes.md` |
+| Language switching with storage fallback | PASS | `docs/evidence/manual-test-notes.md` |
+| Microsoft Edge | PASS | `docs/evidence/manual-edge.png` |
+
+These are the supplied manual results for the local site. They do not indicate that the deployed site was tested.
+
+## Independent user testing
+
+An independent tester identified only as **M.A.** (friend) tested locally on 2026-12-06. Result: **PASS**. Feedback: “Excellent, well-designed website.” No defects were found. The tester's scope was limited to navigation, language switching, finding content and general usability; no other checks are attributed to M.A. See [manual-test-notes.md](evidence/manual-test-notes.md).
+
 ## Current limitations and pending work
 
-- Manual browser checks, visual checks at mobile sizes, cross-browser compatibility checks, review by another person and checks of the deployed site are still pending. None is claimed as completed or passed.
-- The automated responsive checks inspect CSS rules and wrapping declarations; they do not render the site at 375 px or prove that no runtime overflow occurs.
-- Translation content has not been reviewed by another person; matching data keys do not establish translation quality.
-- I attempted `python3 -m http.server 8000 --directory src`, but this Windows environment denied binding to port 8000 (`WinError 10013`). Serving the site over HTTP could not be verified here.
-- A browser preview could not be inspected because the computer-use tool could not confidently identify Chrome's current URL. No manual browser result is claimed.
-- These results do not indicate deployment, teacher approval or completed manual testing.
+- Manual testing passed on Chrome and Edge at the local URL; Safari and Firefox have not been tested.
+- Automated responsive checks inspect CSS rules and wrapping declarations. The separate manual 375 px check passed locally; this does not establish compatibility on every device.
+- The independent tester reviewed only navigation, language switching, finding content and general usability; translation accuracy was not independently reviewed.
+- Port 8000 was blocked in the earlier environment, but the site was subsequently served and manually tested locally at `http://127.0.0.1:8080`.
+- Deployed-site testing remains pending. No deployment or teacher approval is claimed.
