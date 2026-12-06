@@ -1,0 +1,44 @@
+PASS  01. UTF-8 charset is declared
+PASS  02. Viewport supports device width
+PASS  03. Default page title is meaningful
+PASS  04. Required section exists once: intro
+PASS  05. Required section exists once: education
+PASS  06. Required section exists once: subjects
+PASS  07. Required section exists once: activities
+PASS  08. Required section exists once: projects
+PASS  09. Required section exists once: plans
+PASS  10. Required section exists once: contact
+PASS  11. Required section exists once: privacy
+PASS  12. Exact language button marker: lang-kk
+PASS  13. Exact language button marker: lang-ru
+PASS  14. Exact language button marker: lang-en
+PASS  15. Only exact language marker set is present
+PASS  16. Mobile menu test marker exists once
+PASS  17. Navigation targets all required section IDs
+PASS  18. All three locale objects exist
+PASS  19. Locale content keys match
+PASS  20. Essential locale content is nonempty
+PASS  21. HTML translation keys resolve in every locale
+PASS  22. JavaScript updates the document language
+PASS  23. Language selection is validated
+PASS  24. Storage access failures are caught
+PASS  25. DOM updates avoid unsafe HTML APIs
+PASS  26. Approved professional email link exists
+PASS  27. Social and project links use HTTPS
+PASS  28. New-tab external links use safe rel values
+PASS  29. No contact form or authentication controls
+PASS  30. No analytics or tracking scripts
+PASS  31. Skip link reaches main content
+PASS  32. Language controls expose selected state
+PASS  33. Mobile menu exposes expanded state
+PASS  34. Keyboard focus is visibly styled
+PASS  35. Responsive layout wraps safely at narrow widths
+PASS  36. Reduced motion is respected
+PASS  37. Referenced local CSS and JavaScript files exist
+PASS  38. No insecure HTTP URLs are present
+PASS  39. Basic secret-pattern scan is clean
+PASS  40. No prohibited private input fields are present
+PASS  41. No placeholder copy is present
+PASS  42. Page heading hierarchy is valid
+PASS  43. All required local source files exist
+RESULT  43/43 checks passed; 0 failed.
