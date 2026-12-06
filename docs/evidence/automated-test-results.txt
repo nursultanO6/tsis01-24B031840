@@ -1,44 +1,49 @@
 PASS  01. UTF-8 charset is declared
 PASS  02. Viewport supports device width
 PASS  03. Default page title is meaningful
-PASS  04. Required section exists once: intro
-PASS  05. Required section exists once: education
-PASS  06. Required section exists once: subjects
-PASS  07. Required section exists once: activities
-PASS  08. Required section exists once: projects
-PASS  09. Required section exists once: plans
-PASS  10. Required section exists once: contact
-PASS  11. Required section exists once: privacy
-PASS  12. Exact language button marker: lang-kk
-PASS  13. Exact language button marker: lang-ru
-PASS  14. Exact language button marker: lang-en
-PASS  15. Only exact language marker set is present
-PASS  16. Mobile menu test marker exists once
-PASS  17. Navigation targets all required section IDs
-PASS  18. All three locale objects exist
-PASS  19. Locale content keys match
-PASS  20. Essential locale content is nonempty
-PASS  21. HTML translation keys resolve in every locale
-PASS  22. JavaScript updates the document language
-PASS  23. Language selection is validated
-PASS  24. Storage access failures are caught
-PASS  25. DOM updates avoid unsafe HTML APIs
-PASS  26. Approved professional email link exists
-PASS  27. Social and project links use HTTPS
-PASS  28. New-tab external links use safe rel values
-PASS  29. No contact form or authentication controls
-PASS  30. No analytics or tracking scripts
-PASS  31. Skip link reaches main content
-PASS  32. Language controls expose selected state
-PASS  33. Mobile menu exposes expanded state
-PASS  34. Keyboard focus is visibly styled
-PASS  35. Responsive layout wraps safely at narrow widths
-PASS  36. Reduced motion is respected
-PASS  37. Referenced local CSS and JavaScript files exist
-PASS  38. No insecure HTTP URLs are present
-PASS  39. Basic secret-pattern scan is clean
-PASS  40. No prohibited private input fields are present
-PASS  41. No placeholder copy is present
-PASS  42. Page heading hierarchy is valid
-PASS  43. All required local source files exist
-RESULT  43/43 checks passed; 0 failed.
+PASS  04. Static English fallback matches content.en
+PASS  05. Required section exists once: intro
+PASS  06. Required section exists once: education
+PASS  07. Required section exists once: subjects
+PASS  08. Required section exists once: activities
+PASS  09. Required section exists once: projects
+PASS  10. Required section exists once: plans
+PASS  11. Required section exists once: contact
+PASS  12. Required section exists once: privacy
+PASS  13. Exact language button marker: lang-kk
+PASS  14. Exact language button marker: lang-ru
+PASS  15. Exact language button marker: lang-en
+PASS  16. Only exact language marker set is present
+PASS  17. Mobile menu test marker exists once
+PASS  18. Navigation targets all required section IDs
+PASS  19. All three locale objects exist
+PASS  20. Locale content keys match
+PASS  21. Essential locale content is nonempty
+PASS  22. HTML translation keys resolve in every locale
+PASS  23. JavaScript updates the document language
+PASS  24. Language selection is validated
+PASS  25. Storage access failures are caught
+PASS  26. DOM updates avoid unsafe HTML APIs
+PASS  27. Mobile navigation focuses the destination and Escape returns focus
+PASS  28. Section-index text contrast has margin above 4.5:1
+PASS  29. Activity ordinal contrast has margin above 4.5:1
+PASS  30. Contact label contrast has margin above 4.5:1
+PASS  31. Approved professional email link exists
+PASS  32. Social and project links use HTTPS
+PASS  33. New-tab external links use safe rel values
+PASS  34. No contact form or authentication controls
+PASS  35. No analytics or tracking scripts
+PASS  36. Skip link reaches main content
+PASS  37. Language controls expose selected state
+PASS  38. Mobile menu exposes expanded state
+PASS  39. Keyboard focus is visibly styled
+PASS  40. Responsive layout wraps safely at narrow widths
+PASS  41. Reduced motion is respected
+PASS  42. Referenced local CSS and JavaScript files exist
+PASS  43. No insecure HTTP URLs are present
+PASS  44. Tracked repository text secret-pattern scan is clean
+PASS  45. No prohibited private input fields are present
+PASS  46. No placeholder copy is present
+PASS  47. Page heading hierarchy is valid
+PASS  48. All required local source files exist
+RESULT  48/48 checks passed; 0 failed.

@@ -159,6 +159,10 @@
       const targetId = link.getAttribute("href").slice(1);
       setCurrentNavigation(targetId);
       setMenuOpen(false);
+      const destination = document.getElementById(targetId);
+      if (destination) {
+        destination.focus();
+      }
     });
 
     document.addEventListener("keydown", (event) => {

@@ -494,7 +494,7 @@ h1 {
 
 .section-index {
   margin-bottom: 0.7rem;
-  color: #71817a;
+  color: #52645b;
   font-size: 0.68rem;
 }
 
@@ -591,7 +591,7 @@ h1 {
   position: absolute;
   top: 1rem;
   left: 0;
-  color: #9a7138;
+  color: #76521f;
   content: "0" counter(activity);
   font-size: 0.68rem;
   font-weight: 800;
@@ -784,7 +784,7 @@ h1 {
 }
 
 .contact-links a span:first-child {
-  color: #61746b;
+  color: #4f6258;
   font-size: 0.83rem;
   font-weight: 650;
 }

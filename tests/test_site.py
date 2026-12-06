@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -146,6 +147,11 @@ def build_checks(html: str, css: str, app: str, content_source: str) -> list[tup
     source_files = (html, css, app, content_source)
     all_source = "\n".join(source_files)
 
+    def check_english_fallback_matches_locale() -> None:
+        intro_note = re.search(r'<p[^>]*data-i18n="introNote"[^>]*>(.*?)</p>', html, re.S)
+        assert_true(bool(intro_note), "Static introNote fallback is missing")
+        assert_true(intro_note.group(1).strip() == locales["en"]["introNote"], "Static English introNote differs from content.en")
+
     def check_charset() -> None:
         assert_true(bool(re.search(r'<meta\s+charset=["\']utf-8["\']', html, re.I)), "UTF-8 charset declaration missing")
 
@@ -160,6 +166,7 @@ def build_checks(html: str, css: str, app: str, content_source: str) -> list[tup
         ("UTF-8 charset is declared", check_charset),
         ("Viewport supports device width", check_viewport),
         ("Default page title is meaningful", check_title),
+        ("Static English fallback matches content.en", check_english_fallback_matches_locale),
     ]
 
     for section in REQUIRED_SECTIONS:
@@ -220,6 +227,56 @@ def build_checks(html: str, css: str, app: str, content_source: str) -> list[tup
             closing = matching_brace(app, opening)
             body = app[opening + 1 : closing]
             assert_true("try {" in body and "catch" in body, f"Storage errors are not caught in {function_name}")
+
+    def check_mobile_destination_focus_source() -> None:
+        assert_true(all(re.search(rf'<section[^>]*id="{section}"[^>]*tabindex="-1"', html) for section in REQUIRED_SECTIONS), "Every destination section must have tabindex=\"-1\"")
+        nav_handler = re.search(r'navigation\.addEventListener\("click", \(event\) => \{(.*?)\n    \}\);', app, re.S)
+        assert_true(bool(nav_handler), "Navigation click handler missing")
+        body = nav_handler.group(1)
+        assert_true("setMenuOpen(false)" in body and "destination.focus()" in body, "Navigation does not close the menu and focus the selected destination")
+        assert_true("preventDefault" not in body, "Navigation handler prevents normal anchor navigation")
+        escape_listener = re.search(r'document\.addEventListener\("keydown",\s*\(event\)\s*=>\s*\{', app)
+        assert_true(bool(escape_listener), "Document keydown handler missing")
+        escape_opening = app.find("{", escape_listener.start(), escape_listener.end())
+        escape_closing = matching_brace(app, escape_opening)
+        escape_body = app[escape_opening + 1:escape_closing]
+        escape_condition = re.search(r'event\.key\s*===\s*["\']Escape["\']', escape_body)
+        assert_true(bool(escape_condition), "Escape key condition missing")
+        assert_true("setMenuOpen(false)" in escape_body and "menuButton.focus()" in escape_body, "Escape must close the menu and return focus to its button")
+
+    def contrast_ratio(foreground: str, background: str) -> float:
+        def luminance(color: str) -> float:
+            channels = [int(color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+            linear = [channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4 for channel in channels]
+            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+        lighter, darker = sorted((luminance(foreground), luminance(background)), reverse=True)
+        return (lighter + 0.05) / (darker + 0.05)
+
+    def css_color_for(selector: str, property_name: str = "color") -> str:
+        match = re.search(re.escape(selector) + r"\s*\{([^}]*)\}", css)
+        assert_true(bool(match), f"CSS selector {selector!r} missing")
+        color = re.search(rf"{property_name}\s*:\s*(#[0-9a-fA-F]{{6}})", match.group(1))
+        assert_true(bool(color), f"{selector} lacks explicit {property_name}")
+        return color.group(1)
+
+    def check_section_index_contrast() -> None:
+        foreground = css_color_for(".section-index")
+        paper = css_color_for(":root", "--paper")
+        mint = css_color_for(":root", "--mint-light")
+        ratios = (contrast_ratio(foreground, paper), contrast_ratio(foreground, mint))
+        assert_true(min(ratios) >= 4.8, f"Section index contrast ratios need >=4.8:1; found {ratios}")
+
+    def check_activity_ordinal_contrast() -> None:
+        foreground = css_color_for(".activity-list li::before")
+        paper = css_color_for(":root", "--paper")
+        ratio = contrast_ratio(foreground, paper)
+        assert_true(ratio >= 4.8, f"Activity ordinal contrast needs >=4.8:1; found {ratio:.2f}:1")
+
+    def check_contact_label_contrast() -> None:
+        foreground = css_color_for(".contact-links a span:first-child")
+        mint = css_color_for(":root", "--mint-light")
+        ratio = contrast_ratio(foreground, mint)
+        assert_true(ratio >= 4.8, f"Contact label contrast needs >=4.8:1; found {ratio:.2f}:1")
 
     def check_safe_dom_operations() -> None:
         assert_true("textContent" in app and "createElement(\"li\")" in app and "replaceChildren" in app, "List/content updates do not use safe DOM text operations")
@@ -290,8 +347,21 @@ def build_checks(html: str, css: str, app: str, content_source: str) -> list[tup
             r"\bAKIA[0-9A-Z]{16}\b",
             r"(?i)(?:password|passwd|secret|token|api[_-]?key)\s*[:=]\s*[\"'][^\"']{6,}[\"']",
         )
-        findings = [pattern for pattern in patterns if re.search(pattern, all_source)]
-        assert_true(not findings, f"Possible secret pattern found: {findings}")
+        result = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True)
+        tracked_paths = [ROOT / item.decode("utf-8") for item in result.stdout.split(b"\0") if item]
+        text_extensions = {".md", ".txt", ".csv", ".html", ".css", ".js", ".json", ".py", ".mmd", ".puml", ".yml", ".yaml", ".xml", ".toml", ".ini", ".gitignore"}
+        findings: list[str] = []
+        for path in tracked_paths:
+            if (path.suffix.lower() not in text_extensions and path.name != ".gitignore") or path == Path(__file__).resolve():
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except (UnicodeError, OSError):
+                continue  # Binary or unreadable evidence is outside this text scan.
+            for pattern in patterns:
+                if re.search(pattern, text):
+                    findings.append(f"{path.relative_to(ROOT)} ({pattern})")
+        assert_true(not findings, f"Possible secret pattern in tracked text file: {findings}")
 
     def check_no_private_input_fields() -> None:
         sensitive_names = re.compile(r"(?:dob|birth|address|phone|mobile|national.?id|identification|grade|document|credential|password)", re.I)
@@ -326,6 +396,10 @@ def build_checks(html: str, css: str, app: str, content_source: str) -> list[tup
             ("Language selection is validated", check_locale_validation),
             ("Storage access failures are caught", check_storage_failures_caught),
             ("DOM updates avoid unsafe HTML APIs", check_safe_dom_operations),
+            ("Mobile navigation focuses the destination and Escape returns focus", check_mobile_destination_focus_source),
+            ("Section-index text contrast has margin above 4.5:1", check_section_index_contrast),
+            ("Activity ordinal contrast has margin above 4.5:1", check_activity_ordinal_contrast),
+            ("Contact label contrast has margin above 4.5:1", check_contact_label_contrast),
             ("Approved professional email link exists", check_contact_email),
             ("Social and project links use HTTPS", check_https_profile_and_project_links),
             ("New-tab external links use safe rel values", check_external_links_safe),
@@ -339,7 +413,7 @@ def build_checks(html: str, css: str, app: str, content_source: str) -> list[tup
             ("Reduced motion is respected", check_reduced_motion),
             ("Referenced local CSS and JavaScript files exist", check_local_assets_exist),
             ("No insecure HTTP URLs are present", check_no_http_assets),
-            ("Basic secret-pattern scan is clean", check_basic_secret_patterns),
+            ("Tracked repository text secret-pattern scan is clean", check_basic_secret_patterns),
             ("No prohibited private input fields are present", check_no_private_input_fields),
             ("No placeholder copy is present", check_no_placeholder_copy),
             ("Page heading hierarchy is valid", check_document_outline),
@@ -363,14 +437,18 @@ def main() -> int:
         print(f"FAIL  Source files can be read as UTF-8: {error}")
         return 1
 
-    checks = build_checks(html, css, app, content_source)
+    try:
+        checks = build_checks(html, css, app, content_source)
+    except Exception as error:
+        print(f"FAIL  Static test setup or source parsing: {type(error).__name__}: {error}")
+        return 1
     failures = 0
     for number, (description, check) in enumerate(checks, start=1):
         try:
             check()
         except Exception as error:  # Print every failure, then return a failing status.
             failures += 1
-            print(f"FAIL  {number:02d}. {description} — {error}")
+            print(f"FAIL  {number:02d}. {description} вЂ” {error}")
         else:
             print(f"PASS  {number:02d}. {description}")
 

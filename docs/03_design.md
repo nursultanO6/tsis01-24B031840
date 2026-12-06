@@ -2,9 +2,9 @@
 
 ## Purpose and design goals
 
-Plan an original, static, single-page personal website that presents the student's profile in Kazakh, Russian and English. The design aims to make the eight required sections easy to find, keep language switching available throughout the page, and provide a clean, modern, restrained visual style on desktop and mobile. It uses semantic HTML, maintainable CSS and vanilla JavaScript, with no authentication, third-party assets, tracking or visitor data storage.
+The original design-time plan was an original, static, single-page personal website that presents the student's profile in Kazakh, Russian and English. The design aims to make the eight required sections easy to find, keep language switching available throughout the page, and provide a clean, modern, restrained visual style on desktop and mobile. It uses semantic HTML, maintainable CSS and vanilla JavaScript, with no authentication, third-party assets or tracking; browser storage may retain only the selected language code.
 
-This document describes a proposed design. It does not claim that the site has been implemented or tested.
+This document records both the original design-time plan and the current state. The planned structure, three locale content sets, responsive styles and vanilla JavaScript behavior are implemented in `src/`. The source-level test suite and local manual checks are recorded in `docs/04_testing.md`; those checks do not establish deployed-site behavior. Independent translation review and deployment testing remain pending.
 
 ## Sitemap
 
@@ -76,7 +76,7 @@ The page has no account, form, analytics, tracking or visitor profile. It does n
 
 ## Responsive design at 375 px
 
-Use a mobile-first layout with flexible widths, wrapping text and controls, and spacing that adapts to available width. At 375 px, sections stack in a single column, long text and URLs wrap safely, language controls remain reachable, and compact navigation avoids crowding. The layout must have no horizontal page scrolling, clipped controls or overlapping sticky content. Wider screens may use a centered max-width content column and limited multi-column presentation where it improves readability. The 375 px target is a design requirement; it has not yet been implemented or verified.
+Use a mobile-first layout with flexible widths, wrapping text and controls, and spacing that adapts to available width. At 375 px, sections stack in a single column, long text and URLs wrap safely, language controls remain reachable, and compact navigation avoids crowding. The layout must have no horizontal page scrolling, clipped controls or overlapping sticky content. Wider screens may use a centered max-width content column and limited multi-column presentation where it improves readability. The 375 px layout is implemented. A local manual 375 px check is recorded in `docs/04_testing.md`; source-level responsive checks do not measure rendered layout.
 
 ## Design decisions and trade-offs
 
@@ -106,4 +106,4 @@ Use system fonts only. The initial design includes no external icons, photograph
 | Lightweight static implementation and clear file responsibilities | NFR-04, NFR-05, NFR-07 |
 | Optional language-only storage and fallback | FR-10, NFR-06 |
 
-All architecture, wireframes and behavior above are plans for future implementation. No implementation or testing is claimed as complete.
+The architecture and behavior above began as design-time plans. The site is now implemented, and automated source checks plus the local manual results are recorded in `docs/04_testing.md`. These records do not claim deployment testing or independent linguistic review.
