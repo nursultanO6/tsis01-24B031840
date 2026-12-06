@@ -6,7 +6,7 @@ I started by defining the requirements, audience, privacy boundaries and content
 
 I then built the portfolio with semantic HTML, CSS and vanilla JavaScript. I kept the translations in locale data and used the same page structure for all three languages. I also preserved the first usable AI-generated files in `docs/evidence/first-output/` before later changes. The commit history shows the project moving through planning, design, prototype, testing and review in separate commits instead of putting every change into one large commit. That made it easier to connect changes to requirements and evidence.
 
-The site is now deployed over HTTPS at https://nursultan.xo.je on InfinityFree free hosting. The hosted manual checks are recorded as passing, and the desktop and 375 px mobile screenshots are in the evidence folder. Launch closeout is still pending while I finish the final reports and presentation and create the planned `v1.0` tag.
+The site is now deployed over HTTPS at https://nursultan.xo.je on InfinityFree free hosting. The hosted manual checks are recorded as passing, and the desktop and 375 px mobile screenshots are in the evidence folder. The submission package is complete. The `v1.0` release identifier will identify the final corrected repository state after these consistency corrections.
 
 ## What I verified
 
@@ -18,7 +18,7 @@ The agentic review gave me concrete improvements to work through. I accepted the
 
 ## Remaining limitations
 
-There is no automated real-browser test suite, and the source checks cannot measure rendered behavior. Independent linguistic review of Kazakh and Russian remains pending. InfinityFree is a free-tier host and may have availability or resource limitations; I have no measured performance results or specific hosting incident to report. Final reports, presentation and the release tag are also not complete.
+There is no automated real-browser test suite, and the source checks cannot measure rendered behavior. Independent linguistic review of Kazakh and Russian remains pending. InfinityFree is a free-tier host and may have availability or resource limitations; I have no measured performance results or specific hosting incident to report. The submission package is complete, and `v1.0` will identify the final corrected repository state.
 
 ## Next improvement
 

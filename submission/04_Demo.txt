@@ -1,5 +1,4 @@
 URL: https://nursultan.xo.je
-Release tag: v1.0
-Authentication: none
-Credentials: not required
+Commit: v1.0
+Test credentials: not required
 Known limitations: No automated real-browser test suite; independent Kazakh and Russian linguistic review remains pending; InfinityFree free hosting may have availability or resource limitations.

@@ -16,13 +16,13 @@ The deployed website uses HTTPS. The public site has no sign-in or authenticatio
 
 **Version:** `v1.0`.
 
-The `v1.0` tag will point to this final closeout commit. This records the intended tag target; it does not claim that the tag has already been created.
+The `v1.0` tag will identify the final graded repository commit after these consistency corrections. The tag is not claimed as already created.
 
 ## Launch status and date
 
 **Status:** Completed. Deployment and hosted-site checks were completed on 2026-12-06, and the final report and presentation files are present in the submission package. No teacher approval is claimed.
 
-**Presentation note:** Package-level checks confirmed the presentation has valid ZIP/XML structure, nine 16:9 slides and resolving internal relationships. The public-site and GitHub URLs are visible as text, but the package contains no external hyperlink relationships, so those URLs are not clickable in the deck.
+**Presentation note:** The current package-level inspection confirms valid ZIP/XML structure, exactly nine 16:9 slides, and resolving internal relationships. It found no external hyperlink relationships. The public-site and GitHub URLs appear as text in the deck but are not clickable hyperlinks.
 
 ## Screenshots
 

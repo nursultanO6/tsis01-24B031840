@@ -4,7 +4,7 @@
 
 The original design-time plan was an original, static, single-page personal website that presents the student's profile in Kazakh, Russian and English. The design aims to make the eight required sections easy to find, keep language switching available throughout the page, and provide a clean, modern, restrained visual style on desktop and mobile. It uses semantic HTML, maintainable CSS and vanilla JavaScript, with no authentication, third-party assets or tracking; browser storage may retain only the selected language code.
 
-This document records both the original design-time plan and the current state. The planned structure, three locale content sets, responsive styles and vanilla JavaScript behavior are implemented in `src/`. The source-level test suite and local manual checks are recorded in `docs/04_testing.md`; those checks do not establish deployed-site behavior. Independent translation review and deployment testing remain pending.
+This document records both the original design-time plan and the current state. The planned structure, three locale content sets, responsive styles and vanilla JavaScript behavior are implemented in `src/`. The source-level test suite and local manual checks are recorded in `docs/04_testing.md`; those checks do not establish deployed-site behavior. Deployment and hosted testing are recorded in `docs/06_deployment.md`. Independent linguistic review remains pending.
 
 ## Sitemap
 
@@ -106,4 +106,4 @@ Use system fonts only. The initial design includes no external icons, photograph
 | Lightweight static implementation and clear file responsibilities | NFR-04, NFR-05, NFR-07 |
 | Optional language-only storage and fallback | FR-10, NFR-06 |
 
-The architecture and behavior above began as design-time plans. The site is now implemented, and automated source checks plus the local manual results are recorded in `docs/04_testing.md`. These records do not claim deployment testing or independent linguistic review.
+The architecture and behavior above began as design-time plans. The site is now implemented, and automated source checks plus the local manual results are recorded in `docs/04_testing.md`. Deployment and hosted testing are recorded in `docs/06_deployment.md`; independent linguistic review remains pending.
