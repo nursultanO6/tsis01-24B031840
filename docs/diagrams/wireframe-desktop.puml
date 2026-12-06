@@ -1,0 +1,41 @@
+@startuml
+salt
+{
+  {^"Desktop wireframe — wide viewport"
+    {+
+      Personal site | [lang-kk] [lang-ru] [lang-en]
+    }
+    {+
+      Sticky navigation: [intro] [education] [subjects] [activities] [projects] [plans] [contact] [privacy]
+    }
+    {+
+      intro | Profile introduction and summary
+    }
+    {+
+      education | Education and previous school
+    }
+    {+
+      subjects | Selected subjects and learning areas
+    }
+    {+
+      activities | Volunteering, clubs, tutoring and robotics
+    }
+    {+
+      projects | Project overview
+      Technology details and project link area
+    }
+    {+
+      plans | Future study and career plans
+    }
+    {+
+      contact | Approved professional email and profile links
+    }
+    {+
+      privacy | Privacy statement
+    }
+    {+
+      Footer | Privacy link and site information
+    }
+  }
+}
+@enduml

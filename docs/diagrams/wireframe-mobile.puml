@@ -1,0 +1,59 @@
+@startuml
+salt
+{
+  {^"Mobile wireframe — 375 px wide"
+    {+
+      Personal site | [Menu]
+    }
+    {+
+      [lang-kk] [lang-ru] [lang-en]
+    }
+    {+
+      [Menu] compact navigation toggle
+    }
+    {+
+      Compact menu links (two short columns)
+      [intro] | [education]
+      [subjects] | [activities]
+      [projects] | [plans]
+      [contact] | [privacy]
+    }
+    {+
+      intro
+      Profile introduction and summary
+    }
+    {+
+      education
+      Education and previous school
+    }
+    {+
+      subjects
+      Selected subjects and learning areas
+    }
+    {+
+      activities
+      Volunteering, clubs, tutoring and robotics
+    }
+    {+
+      projects
+      Project overview and technology details
+      Project link area
+    }
+    {+
+      plans
+      Future study and career plans
+    }
+    {+
+      contact
+      Approved professional email and profile links
+    }
+    {+
+      privacy
+      Privacy statement
+    }
+    {+
+      Footer | Privacy link
+    }
+  }
+}
+@enduml

@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor Visitor
+    participant Browser
+    participant App as app.js
+    participant Content as content.js
+    participant Storage as localStorage
+
+    Visitor->>Browser: Select language button (lang-kk, lang-ru, or lang-en)
+    Browser->>App: Handle language selection
+    App->>Content: Retrieve selected locale content
+    Content-->>App: Return translated section and interface text
+    App->>Browser: Render all visible translated text
+    App->>Browser: Set html lang to kk, ru, or en
+    App->>Browser: Update active button state
+    alt localStorage is available
+        App->>Storage: Save selected language code only
+        Storage-->>App: Preference saved
+    else localStorage is unavailable
+        Note over App,Browser: Keep this view in the selected language; default to English on a later load
+    end

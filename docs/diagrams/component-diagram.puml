@@ -1,0 +1,21 @@
+@startuml
+skinparam componentStyle rectangle
+
+component "Browser" as Browser
+component "index.html" as HTML
+component "styles.css" as CSS
+component "app.js" as App
+component "content.js" as Content
+database "localStorage" as Storage
+
+Browser --> HTML : loads and renders
+HTML --> CSS : stylesheet link
+HTML --> App : script
+App --> Content : reads kk / ru / en data
+App --> Browser : updates visible DOM and html lang
+App <--> Storage : optional selected-language code only
+note right of Storage
+  No personal visitor information
+  is stored.
+end note
+@enduml
