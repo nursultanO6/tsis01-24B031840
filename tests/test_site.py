@@ -54,6 +54,12 @@ class SiteHTMLParser(HTMLParser):
         self.external_script_count = 0
         self.heading_levels: list[int] = []
         self.h1_count = 0
+        self.localized_text: dict[str, list[str]] = {}
+        self.localized_aria: dict[str, list[str]] = {}
+        self.localized_lists: dict[str, list[list[str]]] = {}
+        self._text_capture_stack: list[list[object]] = []
+        self._list_capture_stack: list[dict[str, object]] = []
+        self._active_list_item: list[str] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {key: value or "" for key, value in attrs}
@@ -61,6 +67,15 @@ class SiteHTMLParser(HTMLParser):
             self.nav_depth += 1
         if tag == "section":
             self.sections.append((values.get("data-section"), values.get("id")))
+        if values.get("data-i18n"):
+            self._text_capture_stack.append([tag, values["data-i18n"], []])
+        if values.get("data-i18n-aria"):
+            key = values["data-i18n-aria"]
+            self.localized_aria.setdefault(key, []).append(values.get("aria-label", ""))
+        if values.get("data-list"):
+            self._list_capture_stack.append({"tag": tag, "key": values["data-list"], "items": []})
+        if tag == "li" and self._list_capture_stack:
+            self._active_list_item = []
         if values.get("id"):
             self.ids.append(values["id"])
         if values.get("data-testid"):
@@ -85,9 +100,25 @@ class SiteHTMLParser(HTMLParser):
             if tag == "h1":
                 self.h1_count += 1
 
+    def handle_data(self, data: str) -> None:
+        for capture in self._text_capture_stack:
+            capture[2].append(data)
+        if self._active_list_item is not None:
+            self._active_list_item.append(data)
+
     def handle_endtag(self, tag: str) -> None:
         if tag == "nav":
             self.nav_depth = max(0, self.nav_depth - 1)
+        if tag == "li" and self._active_list_item is not None and self._list_capture_stack:
+            items = self._list_capture_stack[-1]["items"]
+            items.append("".join(self._active_list_item))
+            self._active_list_item = None
+        if self._text_capture_stack and self._text_capture_stack[-1][0] == tag:
+            _, key, pieces = self._text_capture_stack.pop()
+            self.localized_text.setdefault(key, []).append("".join(pieces))
+        if self._list_capture_stack and self._list_capture_stack[-1]["tag"] == tag:
+            capture = self._list_capture_stack.pop()
+            self.localized_lists[capture["key"]] = capture["items"]
 
 
 def matching_brace(source: str, opening: int) -> int:
@@ -148,9 +179,39 @@ def build_checks(html: str, css: str, app: str, content_source: str) -> list[tup
     all_source = "\n".join(source_files)
 
     def check_english_fallback_matches_locale() -> None:
-        intro_note = re.search(r'<p[^>]*data-i18n="introNote"[^>]*>(.*?)</p>', html, re.S)
-        assert_true(bool(intro_note), "Static introNote fallback is missing")
-        assert_true(intro_note.group(1).strip() == locales["en"]["introNote"], "Static English introNote differs from content.en")
+        normalize = lambda value: re.sub(r"\s+", " ", value).strip()
+        title = re.search(r"<title>(.*?)</title>", html, re.I | re.S)
+        description = re.search(r'<meta\s+name=["\']description["\'][^>]*content=["\']([^"\']*)', html, re.I)
+        assert_true(bool(title and description), "Static title or description is missing")
+        assert_true(normalize(title.group(1)) == locales["en"]["title"], "Static title differs from content.en")
+        assert_true(normalize(description.group(1)) == locales["en"]["description"], "Static description differs from content.en")
+        for key, fallback_values in parser.localized_text.items():
+            expected = normalize(str(locales["en"].get(key, "")))
+            assert_true(bool(expected), f"English locale value missing for data-i18n={key!r}")
+            assert_true(all(normalize(value) == expected for value in fallback_values), f"Static data-i18n fallback differs from content.en for {key!r}: {fallback_values}")
+        for key, fallback_values in parser.localized_aria.items():
+            expected = normalize(str(locales["en"].get(key, "")))
+            assert_true(bool(expected), f"English locale value missing for data-i18n-aria={key!r}")
+            assert_true(all(normalize(value) == expected for value in fallback_values), f"Static aria-label fallback differs from content.en for {key!r}")
+        for key, fallback_items in parser.localized_lists.items():
+            expected = locales["en"].get(key)
+            assert_true(isinstance(expected, list), f"English locale list missing for data-list={key!r}")
+            actual_items = [normalize(item) for item in fallback_items]
+            expected_items = [normalize(str(item)) for item in expected]
+            assert_true(actual_items == expected_items, f"Static data-list fallback differs from content.en for {key!r}")
+        expected_text_keys = {key for key, value in locales["en"].items() if isinstance(value, str)}
+        expected_list_keys = {key for key, value in locales["en"].items() if isinstance(value, list)}
+        assert_true(set(parser.localized_text) <= expected_text_keys, "Unexpected static text localization key")
+        assert_true(set(parser.localized_lists) <= expected_list_keys, "Unexpected static list localization key")
+
+    def check_neutral_kazakh_robotics_recognition() -> None:
+        achievements = locales["kk"].get("achievements")
+        assert_true(isinstance(achievements, list) and len(achievements) > 4, "Kazakh achievement list is missing")
+        text = achievements[4]
+        award_word = "\u043c\u0430\u0440\u0430\u043f\u0430\u0442\u0442\u0430\u043b\u0434\u044b"
+        neutral_wording = "\u049a\u044b\u0442\u0430\u0439\u0434\u0430\u0493\u044b \u0445\u0430\u043b\u044b\u049b\u0430\u0440\u0430\u043b\u044b\u049b \u0440\u043e\u0431\u043e\u0442\u043e\u0442\u0435\u0445\u043d\u0438\u043a\u0430 \u0436\u0430\u0440\u044b\u0441\u044b\u043d\u0430 \u049b\u0430\u0442\u044b\u0441\u049b\u0430\u043d\u044b \u04af\u0448\u0456\u043d \u0442\u0430\u043d\u044b\u043b\u0434\u044b"
+        assert_true(award_word not in text, "Kazakh robotics wording still implies an award")
+        assert_true(text == neutral_wording, "Kazakh robotics wording differs from the approved neutral participation recognition")
 
     def check_charset() -> None:
         assert_true(bool(re.search(r'<meta\s+charset=["\']utf-8["\']', html, re.I)), "UTF-8 charset declaration missing")
@@ -166,7 +227,8 @@ def build_checks(html: str, css: str, app: str, content_source: str) -> list[tup
         ("UTF-8 charset is declared", check_charset),
         ("Viewport supports device width", check_viewport),
         ("Default page title is meaningful", check_title),
-        ("Static English fallback matches content.en", check_english_fallback_matches_locale),
+        ("All static English fallbacks match content.en", check_english_fallback_matches_locale),
+        ("Kazakh robotics recognition does not imply an award", check_neutral_kazakh_robotics_recognition),
     ]
 
     for section in REQUIRED_SECTIONS:
