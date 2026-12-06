@@ -1,1 +1,39 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,"Provide intro, education, subjects, activities, projects, plans, contact and privacy sections.",high,1
+FR-02,FR,,"Provide lang-kk, lang-ru and lang-en language controls available from every main page view.",high,1
+FR-03,FR,,"Set the html lang attribute to kk, ru or en when the corresponding language is selected.",high,1
+FR-04,FR,,"Provide complete Kazakh, Russian and English content for all eight sections, navigation labels and user-facing controls.",high,1
+FR-05,FR,,"Provide clear navigation to each required section and identify each destination.",high,1
+FR-06,FR,,"Provide a clearly labeled professional contact method selected for public use; do not publish unapproved private contact details.",medium,1
+FR-07,FR,,"Provide a privacy statement describing displayed personal information and whether visitor data is collected or stored.",medium,1
+FR-08,FR,,"Keep content and navigation usable on desktop and mobile, including at a 375 px viewport width.",high,1
+FR-09,FR,,"Make navigation and language controls keyboard operable with meaningful structure and accessible names.",medium,2
+FR-10,FR,,"Keep the site static and usable without accounts, sign-in or authentication.",high,1
+NFR-01,NFR,,"At 375 px and common desktop widths, content remains readable, controls usable and no unintended horizontal overflow occurs.",high,1
+NFR-02,NFR,,"Use semantic landmarks and heading order, accessible names, keyboard operation, visible focus, sufficient contrast and meaningful alternative text where needed.",medium,2
+NFR-03,NFR,,"Use consistent navigation and language controls, clear labels and feedback for the selected language.",medium,1
+NFR-04,NFR,,"Keep the static site lightweight and avoid unnecessary libraries, oversized assets and blocking effects.",medium,2
+NFR-05,NFR,,"Organize HTML, CSS and vanilla JavaScript clearly with consistent names and minimal duplicated logic.",high,1
+NFR-06,NFR,,"Publish only intentionally public information, collect no sensitive visitor data, include no secrets and use HTTPS for deployment and public resources.",medium,2
+NFR-07,NFR,,"Use standard browser-supported HTML, CSS and JavaScript for current desktop and mobile browsers.",medium,2
+NFR-08,NFR,,"Save source text as UTF-8 and render Kazakh and Russian characters correctly.",high,1
+US-01,US,FR-01,"As a visitor, I want the profile information in clear sections so that I can learn about the student.",high,1
+US-02,US,FR-02,"As a visitor, I want language controls available from every main page view so that I can change languages without returning to the top.",high,1
+US-03,US,FR-03,"As an assistive technology user, I want page language metadata to match my selection so that text is interpreted with the correct language settings.",high,1
+US-04,US,FR-04,"As a visitor, I want complete Kazakh, Russian and English content so that I can understand the full site in my chosen language.",high,1
+US-05,US,FR-05,"As a visitor, I want clear navigation to each section so that I can reach relevant information quickly.",high,1
+US-06,US,FR-06,"As a visitor with a relevant question, I want a professional public contact option so that I can contact the student without relying on private details.",medium,1
+US-07,US,FR-07,"As a visitor, I want a plain-language privacy statement so that I know what information is shown and whether my visit is tracked or stored.",medium,1
+US-08,US,FR-08,"As a mobile visitor, I want the layout to work on a narrow screen so that I can read and navigate without sideways scrolling.",high,1
+US-09,US,FR-09,"As a keyboard user, I want to reach and operate site controls without a mouse so that I can use the content independently.",medium,2
+US-10,US,FR-10,"As a visitor, I want to read the static site without signing in so that I can access public information directly.",high,1
+AC-01,AC,US-01,"Given I open the site, when I browse its main content, then I can find intro, education, subjects, activities, projects, plans, contact and privacy sections.",high,1
+AC-02,AC,US-02,"Given I am viewing any main page section, when I activate lang-kk, lang-ru or lang-en, then the site changes to that language and a language control remains available from that view.",high,1
+AC-03,AC,US-03,"Given I select Kazakh, Russian or English, when the language change is applied, then the html element has lang=kk, lang=ru or lang=en respectively.",high,1
+AC-04,AC,US-04,"Given I select any supported language, when I read the site, then all eight sections, navigation labels and user-facing controls have complete content in that language.",high,1
+AC-05,AC,US-05,"Given the site is open, when I choose a section from its navigation, then the corresponding section is brought into view and its destination is identifiable.",high,1
+AC-06,AC,US-06,"Given I open the contact section, when I look for a way to contact the student, then I can find a clearly labeled method selected for public use and no unapproved private contact details are shown.",medium,1
+AC-07,AC,US-07,"Given I open the privacy section, when I read its statement, then it explains the personal information displayed and whether the site collects or stores visitor data.",medium,1
+AC-08,AC,US-08,"Given I view the site at 375 px wide, when I read content and use navigation, then text and controls remain usable and there is no unintended horizontal overflow.",high,1
+AC-09,AC,US-09,"Given I navigate with a keyboard, when I move through navigation and language controls, then each control has an accessible name, can be operated by keyboard and has a visible focus indicator.",medium,2
+AC-10,AC,US-10,"Given I open the website, when I access its public sections, then no account creation, sign-in or authentication is required.",high,1
