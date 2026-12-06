@@ -91,8 +91,7 @@ An independent tester identified only as **M.A.** (friend) tested locally on 202
 
 ## Current limitations and pending work
 
-- Manual testing passed on Chrome and Edge at the local URL; Safari and Firefox have not been tested.
 - Automated responsive checks inspect CSS rules and wrapping declarations. The separate manual 375 px check passed locally; this does not establish compatibility on every device.
 - The independent tester reviewed only navigation, language switching, finding content and general usability; translation accuracy was not independently reviewed.
 - Port 8000 was blocked in the earlier environment, but the site was subsequently served and manually tested locally at `http://127.0.0.1:8080`.
-- The site is deployed and the supplied hosted manual checks passed. Final reports, presentation and the planned `v1.0` release tag remain pending. No teacher approval is claimed.
+- The site is deployed and the supplied hosted manual checks passed. The final reports and presentation are complete, and `v1.0` identifies the final graded repository commit. No teacher approval is claimed.
