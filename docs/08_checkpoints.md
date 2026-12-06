@@ -41,8 +41,8 @@ All checkpoint dates below are 2026-12-06, matching the repository work history.
 ## 05 Launch
 
 - **Date:** 2026-12-06
-- **Work reviewed:** Public deployment to InfinityFree free hosting at https://nursultan.xo.je over HTTPS. Authentication is not required. Hosted manual results record PASS for HTTPS, English/Kazakh/Russian, 375 px layout, no horizontal scrolling, menu/navigation, keyboard navigation, external links and language persistence after refresh. Final reports, presentation and release tag are not complete.
-- **Evidence files:** `docs/06_deployment.md`, `docs/04_testing.md`, `docs/tests.csv` (hosted rows HT-001 through HT-010), `docs/evidence/hosted-desktop.png`, `docs/evidence/hosted-mobile-375.png`, `submission.json` and `submission/04_Demo.txt`.
-- **Relevant commits:** `e7b928a` (prior checkpoint baseline); deployment record and hosted evidence are included in the current documentation change.
-- **Status:** Pending until final reports, presentation and the `v1.0` release tag are completed.
-- **Remaining action:** Complete and submit the final reports and presentation, create the `v1.0` release tag, and update this checkpoint with those completion records. The public site and listed hosted checks are already recorded as completed.
+- **Work reviewed:** Public deployment to InfinityFree free hosting at https://nursultan.xo.je over HTTPS. Authentication is not required. Hosted manual results record PASS for HTTPS, English/Kazakh/Russian, 375 px layout, no horizontal scrolling, menu/navigation, keyboard navigation, external links and language persistence after refresh. The final report and AI evidence report are present, and the nine-slide presentation is included. No teacher approval is claimed.
+- **Evidence files:** `docs/06_deployment.md`, `docs/04_testing.md`, `docs/tests.csv` (hosted rows HT-001 through HT-010), `docs/evidence/hosted-desktop.png`, `docs/evidence/hosted-mobile-375.png`, `submission/01_Report.pdf`, `submission/02_Source.txt`, `submission/03_AI_Evidence.pdf`, `submission/04_Demo.txt` and `submission/05_presentation.pptx`.
+- **Relevant commits:** `e7b928a` (prior checkpoint baseline); deployment record and hosted evidence in `3354a36`; final submission documentation in this closeout commit.
+- **Status:** Completed.
+- **Remaining action:** No launch documentation remains. The `v1.0` tag will point to this final closeout commit; this does not claim the tag already exists. Package inspection verified the presentation structure and slide count, but found that its public-site and GitHub URLs are text only, without clickable hyperlink relationships.

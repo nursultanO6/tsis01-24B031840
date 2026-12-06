@@ -12,13 +12,17 @@ https://nursultan.xo.je
 
 The deployed website uses HTTPS. The public site has no sign-in or authentication flow. The latest local automated source suite passed 49/49; this is not a hosted runtime test.
 
-## Release tag
+## Release version
 
-Pending. The planned `v1.0` tag has not been created.
+**Version:** `v1.0`.
 
-## Launch date
+The `v1.0` tag will point to this final closeout commit. This records the intended tag target; it does not claim that the tag has already been created.
 
-Deployment date: 2026-12-06. Launch closeout remains pending until final reports, presentation and the `v1.0` release tag are complete.
+## Launch status and date
+
+**Status:** Completed. Deployment and hosted-site checks were completed on 2026-12-06, and the final report and presentation files are present in the submission package. No teacher approval is claimed.
+
+**Presentation note:** Package-level checks confirmed the presentation has valid ZIP/XML structure, nine 16:9 slides and resolving internal relationships. The public-site and GitHub URLs are visible as text, but the package contains no external hyperlink relationships, so those URLs are not clickable in the deck.
 
 ## Screenshots
 

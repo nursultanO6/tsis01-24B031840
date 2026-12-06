@@ -1,2 +1,4 @@
 Repository: https://github.com/nursultanO6/tsis01-24B031840
-Vibe platform project: https://
+AI platform: Codex in VS Code
+AI project/evidence source: https://github.com/nursultanO6/tsis01-24B031840
+Public website: https://nursultan.xo.je
