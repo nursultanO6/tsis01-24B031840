@@ -27,7 +27,7 @@ All checkpoint dates below are 2026-12-06, matching the repository work history.
 - **Evidence files:** `src/index.html`, `src/css/styles.css`, `src/js/content.js`, `src/js/app.js`, `docs/evidence/initial-prompt.md`, `docs/evidence/first-output/index.html`, `docs/evidence/first-output/styles.css`, `docs/evidence/first-output/content.js`, `docs/evidence/first-output/app.js`.
 - **Relevant commits:** `6f57081` (initial website implementation); `73e6bde` (first-output evidence snapshot).
 - **Status:** Completed.
-- **Remaining action:** No prototype action remains. Public deployment is not complete and is tracked under Launch.
+- **Remaining action:** No prototype action remains. Public deployment is complete and recorded under Launch; release closeout remains pending.
 
 ## 04 Quality
 
@@ -36,13 +36,13 @@ All checkpoint dates below are 2026-12-06, matching the repository work history.
 - **Evidence files:** `tests/test_site.py`, `docs/tests.csv`, `docs/04_testing.md`, `docs/evidence/automated-test-results.txt`, `docs/evidence/manual-test-notes.md`, `docs/evidence/manual-desktop-en.png`, `docs/evidence/manual-language-kk.png`, `docs/evidence/manual-language-ru.png`, `docs/evidence/manual-mobile-375.png`, `docs/evidence/manual-keyboard-focus.png`, `docs/evidence/manual-edge.png`, `docs/evidence/agent-review-raw.md`, `docs/05_ai_review.md`.
 - **Relevant commits:** `46c5c8c` (automated tests); `dd31ae2` (manual and independent user testing); `dd84454` (preserved raw agent review); `bc451b5` (selected accessibility/quality corrections); `9f8e49d` (test output encoding correction); `5dcff78` (review decision record); `865fa7e` (completed accepted fallback and translation findings).
 - **Status:** Completed.
-- **Remaining action:** Address deferred review items as appropriate, including visible-copy privacy regression coverage and browser interaction automation. Independent linguistic review and deployment testing remain pending; these are not represented as completed quality checks.
+- **Remaining action:** Address deferred review items as appropriate, including visible-copy privacy regression coverage and browser interaction automation. Independent linguistic review remains pending; hosted-site checks are recorded under Launch and are not represented as instructor approval.
 
 ## 05 Launch
 
 - **Date:** 2026-12-06
-- **Work reviewed:** Repository launch checklist and submission metadata. Hosting, public URL, launch date, screenshots and hosted-site checks are still blank or placeholders. No Git release tag exists; `submission.json` retains the planned `v1.0` value, which is not evidence of a created release tag.
-- **Evidence files:** `docs/06_deployment.md`, `submission.json` (`site_url` remains `https://`), `docs/evidence/automated-test-results.txt` (local/source checks only).
-- **Relevant commits:** None for a completed launch; no release tag is present in repository history.
-- **Status:** Pending.
-- **Remaining action:** Deploy publicly over HTTPS, perform and record hosted-site checks, create the release tag, and then update the public URL, launch date, screenshots and any hosting limitations. Do not mark launch complete before those actions are evidenced.
+- **Work reviewed:** Public deployment to InfinityFree free hosting at https://nursultan.xo.je over HTTPS. Authentication is not required. Hosted manual results record PASS for HTTPS, English/Kazakh/Russian, 375 px layout, no horizontal scrolling, menu/navigation, keyboard navigation, external links and language persistence after refresh. Final reports, presentation and release tag are not complete.
+- **Evidence files:** `docs/06_deployment.md`, `docs/04_testing.md`, `docs/tests.csv` (hosted rows HT-001 through HT-010), `docs/evidence/hosted-desktop.png`, `docs/evidence/hosted-mobile-375.png`, `submission.json` and `submission/04_Demo.txt`.
+- **Relevant commits:** `e7b928a` (prior checkpoint baseline); deployment record and hosted evidence are included in the current documentation change.
+- **Status:** Pending until final reports, presentation and the `v1.0` release tag are completed.
+- **Remaining action:** Complete and submit the final reports and presentation, create the `v1.0` release tag, and update this checkpoint with those completion records. The public site and listed hosted checks are already recorded as completed.

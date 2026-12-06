@@ -10,6 +10,10 @@
 
 https://github.com/nursultanO6/tsis01-24B031840
 
+## Public website
+
+https://nursultan.xo.je
+
 ## Project scope
 
 Create an original personal website in Kazakh, Russian and English. The site uses static HTML, CSS and vanilla JavaScript, with no authentication planned.
